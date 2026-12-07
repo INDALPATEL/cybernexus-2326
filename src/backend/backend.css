@@ -1,0 +1,13 @@
+.backend-page{max-width:900px;margin:auto;color:var(--text,#eaf8fc)}
+.backend-page header{margin-bottom:24px}
+.backend-page .panel{padding:clamp(18px,3vw,32px);margin-bottom:18px}
+.backend-page h2{margin:8px 0 14px;overflow-wrap:anywhere}
+.backend-page form{display:grid;gap:14px;max-width:660px;margin:16px 0}
+.backend-page label{display:block;color:#c6d5df;font-size:.92rem}
+.backend-page :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;box-sizing:border-box;border:1px solid #35465b;border-radius:5px;background:#0a1220;color:#eaf8fc;padding:10px 12px;margin-top:6px;font:inherit}
+.backend-page .toolbar,.backend-page .publication{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.backend-page .publication{justify-content:space-between;border-bottom:1px solid #263849;padding:12px 0}
+.backend-page button{justify-self:start}
+.backend-page details{border-top:1px solid #263849;padding:.8rem 0}
+.backend-page summary{cursor:pointer}
+.backend-page p{line-height:1.6;overflow-wrap:anywhere}

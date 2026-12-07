@@ -1,0 +1,12 @@
+begin;
+insert into public.courses values('foundations','Cybersecurity foundations') on conflict do nothing;
+insert into public.modules values('initiate','foundations','Cyber Initiate') on conflict do nothing;
+insert into public.lessons values('cia-triad','initiate','The CIA triad') on conflict do nothing;
+insert into public.skills values('asset-identification','Identify assets'),('threat-modeling','Model threats') on conflict do nothing;
+insert into public.skill_prerequisites values('threat-modeling','asset-identification') on conflict do nothing;
+insert into public.quizzes values('cia-check','cia-triad') on conflict do nothing;
+insert into public.quiz_questions values('cia-availability','cia-check','Which property describes continued access to a system?','["Integrity","Availability","Confidentiality"]') on conflict do nothing;
+insert into public.laboratories values('log-triage','Security log triage') on conflict do nothing;
+insert into public.missions values('preserve-evidence','Preserve incident evidence') on conflict do nothing;
+insert into public.achievements values('first-completion','First completed activity') on conflict do nothing;
+commit;

@@ -1,0 +1,17 @@
+.nexus-core{position:relative;isolation:isolate;width:100%;height:100%;min-height:150px;overflow:hidden;color:#85dce2}
+.nexus-core-aura,.nexus-core-illustration,.nexus-core-render,.nexus-core-hud{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nexus-core-aura{background:radial-gradient(ellipse at 50% 48%,#1db9b61f 0%,#1ecbd114 24%,#1778920b 44%,transparent 71%)}
+.nexus-core-illustration{object-fit:contain;opacity:1}
+.nexus-core-illustration.is-live{opacity:0}
+.nexus-core-render canvas{display:block;width:100%;height:100%}
+.nexus-core-scale{position:absolute;right:6%;top:38%;display:flex;flex-direction:column;gap:4px;align-items:flex-end;opacity:.44}
+.nexus-core-scale i{width:3px;height:1px;background:#549fae}
+.nexus-core-scale i:nth-child(5n+1){width:8px}
+.nexus-core-reticle{position:absolute;top:21%;left:17%;width:8px;height:8px;opacity:.48;background:linear-gradient(#609ca5,#609ca5) center/100% 1px no-repeat,linear-gradient(#609ca5,#609ca5) center/1px 100% no-repeat}
+.nexus-core .nexus-core-point{position:absolute;display:flex;align-items:center;gap:6px;padding:8px 4px;text-decoration:none;color:#8abdc2;font:500 8px/1 'IBM Plex Mono',monospace;letter-spacing:1.1px;white-space:nowrap}
+.nexus-core-point i{width:4px;height:4px;border:1px solid #85c7ce;transform:rotate(45deg)}
+.nexus-core-point:hover,.nexus-core-point:focus-visible{color:#e1ffff}
+.nexus-core-point:hover i,.nexus-core-point:focus-visible i{box-shadow:0 0 9px #78e9df;background:#90fff7}
+.core-point-a{top:20%;right:11%}
+.core-point-b{bottom:15%;left:9%}
+@media(prefers-reduced-motion:no-preference){.nexus-core:not([data-mode=LITE]) .nexus-core-illustration:not(.is-live){transform:perspective(700px) rotateY(var(--core-tilt,0deg)) rotateZ(var(--core-scroll,0deg));transition:transform .38s ease-out}}
