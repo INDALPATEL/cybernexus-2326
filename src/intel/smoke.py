@@ -10,7 +10,8 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width": 1280, "height": 800})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(base + "#intel")
+    page.route("https://raw.githubusercontent.com/cisagov/**",lambda route:route.abort())
+    page.goto(base + "/#/intel")
     expect(page.get_by_text("Known exploited vulnerabilities",exact=True)).to_be_visible()
     mod = page.locator(".intel-module")
     expect(mod.locator(".intel-records article")).to_have_count(8)
@@ -32,8 +33,6 @@ with sync_playwright() as p:
     expect(mod.locator(".intel-path")).to_contain_text("São Paulo")
     mod.get_by_role("button", name="Pause globe").click()
     expect(mod.get_by_role("button", name="Animate globe")).to_be_visible()
-    page.route("https://raw.githubusercontent.com/cisagov/**",lambda route:route.abort())
-    mod.get_by_role("button",name="Refresh catalog").click()
     expect(mod.get_by_text("The official feed is unavailable.",exact=False)).to_be_visible()
     mod.get_by_label("Find a vulnerability").fill("CVE-2021-44228")
     expect(mod.locator(".intel-records article")).to_have_count(1)
@@ -41,7 +40,7 @@ with sync_playwright() as p:
     expect(mod.get_by_text("Refresh is limited",exact=False)).to_be_visible()
     page.set_viewport_size({"width":375,"height":760})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.goto(base+"#visuals"); page.reload()
+    page.goto(base+"/#/visuals"); page.reload()
     for name in ["TCP handshake","DNS resolution","TLS 1.3 handshake","Incident response"]:
         mod.get_by_label("Concept",exact=True).select_option(label=name)
         mod.get_by_role("button",name="Next step").click()

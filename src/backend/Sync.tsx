@@ -4,7 +4,7 @@ import { db, useAccount } from './client'
 
 /** Each request is bound to the user and RLS. Never merge a late response after identity changes. */
 export default function Sync(){
-  const {user}=useAccount(), {completed}=useStore()
+  const {user}=useAccount(), {completed,data}=useStore()
   const [hydrated,setHydrated]=useState('')
   const [attempt,setAttempt]=useState(0)
   const id=user?.id
@@ -21,21 +21,22 @@ export default function Sync(){
     let active=true
     async function load(){
       const entries:Record<string,number>={}
+      const dates:Record<string,string>={}
       for(let offset=0;active;offset+=500){
-        const {data,error}=await client!.from('learning_activity').select('activity_key,xp').eq('user_id',id).order('activity_key').range(offset,offset+499)
+        const {data,error}=await client!.from('learning_activity').select('activity_key,xp,created_at').eq('user_id',id).order('activity_key').range(offset,offset+499)
         if(!active)return
         if(error) throw error
-        for(const r of data ?? []) entries[r.activity_key]=r.xp
+        for(const r of data ?? []) {entries[r.activity_key]=r.xp;dates[r.activity_key]=r.created_at}
         if((data?.length || 0)<500)break
       }
-      if(active){mergeProgress(entries);setHydrated(id!);signal('Connected')}
+      if(active){mergeProgress(entries,dates);setHydrated(id!);signal('Connected')}
     }
     load().catch(()=>{if(active)signal('Sync unavailable. Local progress is saved.')})
     return ()=>{active=false}
   },[id,attempt])
   useEffect(()=>{
     if(!db || !id || hydrated!==id)return
-    const rows=Object.entries(completed).map(([activity_key,xp])=>({user_id:id,activity_key,xp}))
+    const rows=Object.entries(completed).map(([activity_key,xp])=>({user_id:id,activity_key,xp,created_at:data.activityDates?.[activity_key]||new Date().toISOString()}))
     if(!rows.length)return
     let active=true
     const timer=setTimeout(async ()=>{
@@ -48,7 +49,7 @@ export default function Sync(){
       }catch{if(active)signal('Sync unavailable. Local progress is saved.')}
     },300)
     return ()=>{active=false;clearTimeout(timer)}
-  },[id,completed,hydrated])
+  },[id,completed,hydrated,data.activityDates])
   return null
 }
 export let syncStatus='Waiting for initial synchronization'

@@ -19,3 +19,5 @@
 2. Apply the SQL migrations in the owner's project, verify the owner's UUID, assign the admin role and exercise the published library under a second learner account.
 3. Verify production callback URLs, offline refresh and the Cloudflare response headers after provisioning.
 4. Add owner-approved professional projects, contact information and any verified qualifications before using the portfolio for recruitment.
+
+Additional release checks passed for simulated DNS/firewall/isolation decisions, virtual file creation and log filtering, and answer definitions for all labs and missions. The intelligence browser suite verified globe controls, catalog search and pagination, unavailable-feed fallback, refresh cooldown, four explanation sequences, SHA-256, signature tamper detection and authenticated encryption recovery. The production dependency audit reported zero known vulnerabilities at the time of the check.
